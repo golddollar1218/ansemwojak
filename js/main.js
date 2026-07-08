@@ -21,12 +21,12 @@
       const gain = ctx.createGain();
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.frequency.setValueAtTime(800, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(200, ctx.currentTime + 0.8);
-      gain.gain.setValueAtTime(0.15, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1);
+      osc.frequency.setValueAtTime(520, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(320, ctx.currentTime + 0.6);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
       osc.start(ctx.currentTime);
-      osc.stop(ctx.currentTime + 1);
+      osc.stop(ctx.currentTime + 0.8);
     } catch (_) {
       /* audio optional */
     }
@@ -55,7 +55,7 @@
       this.speedY = Math.random() * 1.5 + 0.3;
       this.speedX = (Math.random() - 0.5) * 0.8;
       this.opacity = Math.random() * 0.6 + 0.2;
-      this.hue = Math.random() > 0.5 ? 40 : 25;
+      this.hue = Math.random() > 0.5 ? 38 : 28;
       this.life = 0;
       this.maxLife = Math.random() * 200 + 100;
     }
@@ -262,8 +262,8 @@
       const scroll = window.scrollY;
       if (scroll < window.innerHeight) {
         heroBanner.style.transform = `scale(${
-          1.1 + scroll * 0.0002
-        }) translateY(${scroll * 0.3}px)`;
+          1.05 + scroll * 0.00015
+        }) translateY(${scroll * 0.25}px)`;
       }
     },
     { passive: true }
@@ -284,7 +284,7 @@
   });
 
   /* ─── Public API: update contract address after launch ─── */
-  window.BullBOA = {
+  window.ANSEMJAK = {
     setContractAddress(ca) {
       if (copyBtn) copyBtn.dataset.ca = ca;
       if (caDisplay) caDisplay.innerHTML = `CA: <code>${ca}</code>`;
@@ -292,4 +292,5 @@
       if (buyBtn) buyBtn.href = `https://pump.fun/coin/${ca}`;
     },
   };
+  window.BullBOA = window.ANSEMJAK;
 })();

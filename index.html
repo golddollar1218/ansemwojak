@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ansem Wojak | $ANSEMJAK — Fight Champion on pump.fun</title>
+    <meta
+      name="description"
+      content="Ansem Wojak ($ANSEMJAK) — The undisputed fight champion meme token on Solana. Enter the arena on pump.fun."
+    />
+    <meta property="og:title" content="Ansem Wojak | $ANSEMJAK" />
+    <meta
+      property="og:description"
+      content="The undisputed fight champion meme token on Solana."
+    />
+    <meta property="og:image" content="banner.png" />
+    <link rel="icon" href="logo.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;700&family=Permanent+Marker&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader__ring">
+        <div class="preloader__rope preloader__rope--top"></div>
+        <div class="preloader__rope preloader__rope--mid"></div>
+        <div class="preloader__rope preloader__rope--bot"></div>
+        <img src="logo.png" alt="" class="preloader__logo" />
+      </div>
+      <p class="preloader__text">ENTERING THE ARENA</p>
+      <div class="preloader__bar"><div class="preloader__fill"></div></div>
+    </div>
+
+    <!-- Cursor spotlight -->
+    <div id="spotlight" class="spotlight" aria-hidden="true"></div>
+
+    <!-- Canvas particles -->
+    <canvas id="embers" class="embers-canvas" aria-hidden="true"></canvas>
+
+    <!-- Nav -->
+    <header class="nav" id="nav">
+      <a href="#" class="nav__brand">
+        <img src="logo.png" alt="Ansem Wojak" class="nav__logo" />
+        <span class="nav__ticker">$ANSEMJAK</span>
+      </a>
+      <nav class="nav__links" aria-label="Main">
+        <a href="#arena">Arena</a>
+        <a href="#champion">Champion</a>
+        <a href="#fightcard">Fight Card</a>
+        <a href="#buy">Buy</a>
+      </nav>
+      <div class="nav__actions">
+        <a
+          href="https://x.com/ansemwojak"
+          target="_blank"
+          rel="noopener"
+          class="nav__social"
+          aria-label="X / Twitter"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+            />
+          </svg>
+        </a>
+        <a
+          href="https://t.me/ansemwojak"
+          target="_blank"
+          rel="noopener"
+          class="nav__social"
+          aria-label="Telegram"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+            />
+          </svg>
+        </a>
+        <a href="#buy" class="btn btn--gold btn--sm nav__cta">BUY $ANSEMJAK</a>
+        <button
+          class="nav__burger"
+          id="burger"
+          aria-label="Menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#arena">Arena</a>
+      <a href="#champion">Champion</a>
+      <a href="#fightcard">Fight Card</a>
+      <a href="#buy">Buy</a>
+      <a href="https://x.com/ansemwojak" target="_blank" rel="noopener"
+        >X / Twitter</a
+      >
+      <a href="https://t.me/ansemwojak" target="_blank" rel="noopener">Telegram</a>
+    </div>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="arena">
+        <div class="hero__bg">
+          <img src="banner.png" alt="" class="hero__banner" />
+          <div class="hero__overlay"></div>
+          <div class="hero__scanlines"></div>
+        </div>
+
+        <div class="hero__ropes" aria-hidden="true">
+          <div class="rope rope--1"></div>
+          <div class="rope rope--2"></div>
+          <div class="rope rope--3"></div>
+          <div class="rope rope--4"></div>
+        </div>
+
+        <div class="hero__content">
+          <div class="hero__badge" data-reveal>
+            <span class="hero__badge-dot"></span>
+            LIVE ON PUMP.FUN
+          </div>
+
+          <h1 class="hero__title" data-reveal>
+            <span class="hero__title-bull" data-text="BULL">Ansem</span>
+            <span class="hero__title-boa">Wojak</span>
+          </h1>
+
+          <p class="hero__tagline" data-reveal>
+            The undisputed fight champion of Solana.<br />
+            <strong>One bull. One arena. Zero mercy.</strong>
+          </p>
+
+          <div class="hero__stats" data-reveal>
+            <div class="stat-pill">
+              <span class="stat-pill__num" data-count="100">0</span>
+              <span class="stat-pill__label">% BULLISH</span>
+            </div>
+            <div class="stat-pill stat-pill--gold">
+              <span class="stat-pill__num">$ANSEMJAK</span>
+              <span class="stat-pill__label">TICKER</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-pill__num" data-count="1">0</span>
+              <span class="stat-pill__label">CHAMPION</span>
+            </div>
+          </div>
+
+          <div class="hero__cta" data-reveal>
+            <a
+              href="#buy"
+              class="btn btn--gold btn--lg btn--punch"
+              id="heroBuy"
+            >
+              <span class="btn__shine"></span>
+              ENTER THE ARENA
+            </a>
+            <a
+              href="https://x.com/ansemwojak"
+              target="_blank"
+              rel="noopener"
+              class="btn btn--ghost btn--lg"
+              >JOIN THE CORNER</a
+            >
+          </div>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true">
+          <span>SCROLL</span>
+          <div class="hero__scroll-line"></div>
+        </div>
+      </section>
+
+      <!-- Ticker -->
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>🥊 Ansem Wojak</span>
+          <span>💰 $ANSEMJAK</span>
+          <span>🔥 PUMP.FUN</span>
+          <span>🐂 BLACK BULL ENERGY</span>
+          <span>⚡ SOLANA CHAMPION</span>
+          <span>🥊 Ansem Wojak</span>
+          <span>💰 $ANSEMJAK</span>
+          <span>🔥 PUMP.FUN</span>
+          <span>🐂 BLACK BULL ENERGY</span>
+          <span>⚡ SOLANA CHAMPION</span>
+        </div>
+      </div>
+
+      <!-- Champion -->
+      <section class="champion" id="champion">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <span class="section-head__tag">THE CHAMPION</span>
+            <h2 class="section-head__title">
+              Born in the <span class="text-gold">Brick</span> Arena
+            </h2>
+          </div>
+
+          <div class="champion__grid">
+            <div class="champion__visual" data-reveal>
+              <div class="champion__frame">
+                <div
+                  class="champion__frame-corner champion__frame-corner--tl"
+                ></div>
+                <div
+                  class="champion__frame-corner champion__frame-corner--tr"
+                ></div>
+                <div
+                  class="champion__frame-corner champion__frame-corner--bl"
+                ></div>
+                <div
+                  class="champion__frame-corner champion__frame-corner--br"
+                ></div>
+                <img
+                  src="logo.png"
+                  alt="Ansem Wojak Champion"
+                  class="champion__img"
+                />
+                <div class="champion__glow"></div>
+              </div>
+              <div class="champion__belt">
+                <span>UNDISPUTED</span>
+                <strong>HEAVYWEIGHT</strong>
+              </div>
+            </div>
+
+            <div class="champion__info" data-reveal>
+              <p class="champion__lead">
+                From the smoke-filled alleys to the brightest lights of pump.fun
+                —
+                <strong>Ansem Wojak</strong> didn't come to play. He came to
+                <em>knock out</em> the bears.
+              </p>
+
+              <ul class="champion__traits">
+                <li class="trait-card">
+                  <span class="trait-card__icon">🥊</span>
+                  <div>
+                    <strong>Fight Champion DNA</strong>
+                    <p>
+                      Black & gold robes. Wrapped fists. Unbreakable conviction.
+                    </p>
+                  </div>
+                </li>
+                <li class="trait-card">
+                  <span class="trait-card__icon">🐂</span>
+                  <div>
+                    <strong>Black Bull Energy</strong>
+                    <p>When the bull charges, the market moves. No retreat.</p>
+                  </div>
+                </li>
+                <li class="trait-card">
+                  <span class="trait-card__icon">⚡</span>
+                  <div>
+                    <strong>Solana Speed</strong>
+                    <p>Lightning-fast trades on pump.fun. Champion reflexes.</p>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="champion__record">
+                <div class="record-box">
+                  <span class="record-box__num">∞</span>
+                  <span class="record-box__label">Wins</span>
+                </div>
+                <div class="record-box record-box--loss">
+                  <span class="record-box__num">0</span>
+                  <span class="record-box__label">Losses</span>
+                </div>
+                <div class="record-box">
+                  <span class="record-box__num">KO</span>
+                  <span class="record-box__label">Finish</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fight Card -->
+      <section class="fightcard" id="fightcard">
+        <div class="container">
+          <div class="section-head section-head--center" data-reveal>
+            <span class="section-head__tag">MAIN EVENT</span>
+            <h2 class="section-head__title">
+              Tonight's <span class="text-gold">Fight Card</span>
+            </h2>
+            <p class="section-head__sub">
+              Every opponent falls. Every round belongs to the bull.
+            </p>
+          </div>
+
+          <div class="fightcard__grid">
+            <article class="fight-bout" data-reveal>
+              <div class="fight-bout__poster">
+                <img src="banner.png" alt="Ansem Wojak vs The Bears" />
+                <div class="fight-bout__vs">VS</div>
+              </div>
+              <div class="fight-bout__info">
+                <span class="fight-bout__round">ROUND 1</span>
+                <h3>ANSEMJAK vs WOJAKS</h3>
+                <p>The wojaks thought they had a chance. They were wrong.</p>
+                <div class="fight-bout__odds">
+                  <span class="odds-bar"
+                    ><span class="odds-bar__fill" style="width: 99%"></span
+                  ></span>
+                  <span class="odds-label">99% ANSMEJAK</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="fight-bout fight-bout--featured" data-reveal>
+              <div class="fight-bout__badge">MAIN EVENT</div>
+              <div class="fight-bout__poster">
+                <img src="logo.png" alt="Ansem Wojak Champion" />
+                <div class="fight-bout__vs fight-bout__vs--gold">VS</div>
+              </div>
+              <div class="fight-bout__info">
+                <span class="fight-bout__round">TITLE FIGHT</span>
+                <h3>Ansem Wojak</h3>
+                <p>Defending the $ANSEMJAK championship belt on pump.fun.</p>
+                <div class="fight-bout__odds">
+                  <span class="odds-bar"
+                    ><span class="odds-bar__fill" style="width: 100%"></span
+                  ></span>
+                  <span class="odds-label">UNDEFEATED</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="fight-bout" data-reveal>
+              <div class="fight-bout__poster">
+                <img
+                  src="banner.png"
+                  alt="Ansem Wojak vs FUD"
+                  style="object-position: right center"
+                />
+                <div class="fight-bout__vs">VS</div>
+              </div>
+              <div class="fight-bout__info">
+                <span class="fight-bout__round">FINAL ROUND</span>
+                <h3>ANSEMJAK vs FUD</h3>
+                <p>One haymaker. One knockout. The arena erupts.</p>
+                <div class="fight-bout__odds">
+                  <span class="odds-bar"
+                    ><span class="odds-bar__fill" style="width: 100%"></span
+                  ></span>
+                  <span class="odds-label">KO INCOMING</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buy -->
+      <section class="buy" id="buy">
+        <div class="buy__arena" aria-hidden="true">
+          <div class="buy__spotlight buy__spotlight--left"></div>
+          <div class="buy__spotlight buy__spotlight--right"></div>
+        </div>
+        <div class="container">
+          <div class="buy__card" data-reveal>
+            <div class="buy__card-inner">
+              <span class="buy__tag">GET IN THE RING</span>
+              <h2 class="buy__title">
+                Buy <span class="text-gold">$ANSEMJAK</span>
+              </h2>
+              <p class="buy__desc">
+                Join the champion's corner on pump.fun. Fast. Fair. On-chain.
+              </p>
+
+              <ol class="buy__steps">
+                <li>
+                  <span class="buy__step-num">01</span>
+                  <div>
+                    <strong>Get a Solana Wallet</strong>
+                    <p>Phantom, Solflare, or any Solana wallet.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="buy__step-num">02</span>
+                  <div>
+                    <strong>Fund with SOL</strong>
+                    <p>Load up your wallet with SOL for the fight.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="buy__step-num">03</span>
+                  <div>
+                    <strong>Buy on pump.fun</strong>
+                    <p>Search Ansem Wojak or paste the contract address.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="buy__actions">
+                <a
+                  href="https://pump.fun/coin/comingsoon"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn--gold btn--lg btn--punch"
+                  id="buyBtn"
+                >
+                  <span class="btn__shine"></span>
+                  BUY ON PUMP.FUN
+                </a>
+                <button
+                  class="btn btn--ghost btn--lg"
+                  id="copyCa"
+                  data-ca="comingsoon"
+                >
+                  COPY CA
+                </button>
+              </div>
+              <p class="buy__ca" id="caDisplay">
+                CA: <code>comingsoon</code>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Community -->
+      <section class="community" id="community">
+        <div class="container">
+          <div class="section-head section-head--center" data-reveal>
+            <span class="section-head__tag">THE CORNER</span>
+            <h2 class="section-head__title">
+              Join the <span class="text-gold">Fight</span>
+            </h2>
+          </div>
+
+          <div class="community__grid" data-reveal>
+            <a
+              href="https://x.com/ansemwojak"
+              target="_blank"
+              rel="noopener"
+              class="community-card community-card--x"
+            >
+              <div class="community-card__icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  />
+                </svg>
+              </div>
+              <h3>X / Twitter</h3>
+              <p>@BullBOAX</p>
+              <span class="community-card__arrow">→</span>
+            </a>
+
+            <a
+              href="https://t.me/ansemwojak"
+              target="_blank"
+              rel="noopener"
+              class="community-card community-card--tg"
+            >
+              <div class="community-card__icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+                  />
+                </svg>
+              </div>
+              <h3>Telegram</h3>
+              <p>t.me/bullboa</p>
+              <span class="community-card__arrow">→</span>
+            </a>
+
+            <a
+              href="https://pump.fun/coin/comingsoon"
+              target="_blank"
+              rel="noopener"
+              class="community-card community-card--pump"
+            >
+              <div class="community-card__icon">🚀</div>
+              <h3>pump.fun</h3>
+              <p>Trade $ANSEMJAK</p>
+              <span class="community-card__arrow">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <img src="logo.png" alt="" class="footer__logo" />
+        <p class="footer__copy">
+          © 2026 Ansem Wojak · $ANSEMJAK · Not financial advice. Fight at your
+          own risk.
+        </p>
+        <div class="footer__links">
+          <a href="https://x.com/ansemwojak" target="_blank" rel="noopener">X</a>
+          <a href="https://t.me/ansemwojak" target="_blank" rel="noopener"
+            >Telegram</a
+          >
+          <a
+            href="https://pump.fun/coin/comingsoon"
+            target="_blank"
+            rel="noopener"
+            >pump.fun</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Impact flash overlay -->
+    <div id="impactFlash" class="impact-flash" aria-hidden="true"></div>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
